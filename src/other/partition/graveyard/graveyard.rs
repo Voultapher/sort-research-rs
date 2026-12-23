@@ -129,7 +129,7 @@ where
             // SAFETY: offsets_l can be written for BLOCK elements. And the area of v is valid
             // because TODO.
             unsafe {
-                start_l = mem::MaybeUninit::slice_as_mut_ptr(&mut offsets_l);
+                start_l = mem::offsets_l.as_mut_ptr().cast_init();
                 end_l = collect_offsets(
                     &*ptr::slice_from_raw_parts(l, block_l),
                     start_l,
@@ -148,7 +148,7 @@ where
             // SAFETY: offsets_r can be written for BLOCK elements. And the area of v is valid
             // because TODO.
             unsafe {
-                start_r = mem::MaybeUninit::slice_as_mut_ptr(&mut offsets_r);
+                start_r = mem::offsets_r.as_mut_ptr().cast_init();
                 end_r = collect_offsets(
                     &*ptr::slice_from_raw_parts(r_block_start, block_r),
                     start_r,
@@ -298,7 +298,7 @@ where
         // SAFETY: Same argument as [block-width-guarantee]. Either this is a full block `2*BLOCK`-wide,
         // or `block_r` has been adjusted for the last handful of elements.
         let r_block_start = unsafe { r.sub(block_r) };
-        let end_r_rev = mem::MaybeUninit::slice_as_mut_ptr(&mut offsets_r);
+        let end_r_rev = mem::offsets_r.as_mut_ptr().cast_init();
 
         while start_r_rev >= end_r_rev {
             // SAFETY: See the reasoning in [remaining-elements-safety].
@@ -571,7 +571,7 @@ where
 
         if start_l == end_l {
             // Trace `block_l` elements from the left side.
-            start_l = MaybeUninit::slice_as_mut_ptr(&mut offsets_l);
+            start_l = offsets_l.as_mut_ptr().cast_init();
             end_l = unsafe {
                 analyze_block(
                     &*ptr::slice_from_raw_parts(l, block_l),
@@ -584,7 +584,7 @@ where
 
         if start_r == end_r {
             // Trace `block_r` elements from the right side.
-            start_r = MaybeUninit::slice_as_mut_ptr(&mut offsets_r);
+            start_r = offsets_r.as_mut_ptr().cast_init();
             end_r = start_r;
             let mut elem = r;
 
@@ -1658,7 +1658,7 @@ where
 
         if start_l == end_l {
             // Trace `block_l` elements from the left side.
-            start_l = MaybeUninit::slice_as_mut_ptr(&mut offsets_l);
+            start_l = offsets_l.as_mut_ptr().cast_init();
             end_l = unsafe {
                 analyze_block(
                     &*ptr::slice_from_raw_parts(l, block_l),
@@ -1671,7 +1671,7 @@ where
 
         if start_r == end_r {
             // Trace `block_r` elements from the right side.
-            start_r = MaybeUninit::slice_as_mut_ptr(&mut offsets_r);
+            start_r = offsets_r.as_mut_ptr().cast_init();
             end_r = start_r;
 
             end_r = unsafe {
@@ -1800,7 +1800,7 @@ where
         // SAFETY: Same argument as [block-width-guarantee]. Either this is a full block `2*BLOCK`-wide,
         // or `block_r` has been adjusted for the last handful of elements.
         // let r_block_start = unsafe { r.sub(block_r) };
-        let end_r_rev = mem::MaybeUninit::slice_as_mut_ptr(&mut offsets_r);
+        let end_r_rev = mem::offsets_r.as_mut_ptr().cast_init();
 
         while start_r_rev >= end_r_rev {
             // SAFETY: See the reasoning in [remaining-elements-safety].

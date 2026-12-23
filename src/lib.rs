@@ -1,4 +1,9 @@
-#![allow(incomplete_features, internal_features, stable_features)]
+#![allow(
+    incomplete_features,
+    internal_features,
+    stable_features,
+    unused_features
+)]
 #![feature(
     maybe_uninit_slice,
     core_intrinsics,
@@ -7,13 +12,12 @@
     cell_update,
     specialization,
     sized_type_properties,
-    portable_simd,
     const_mut_refs,
     vec_into_raw_parts,
     const_trait_impl,
     negative_impls,
     auto_traits,
-    generic_const_exprs
+    cast_maybe_uninit
 )]
 
 macro_rules! sort_impl {

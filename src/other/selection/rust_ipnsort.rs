@@ -394,7 +394,7 @@ pub fn insertion_sort_shift_left<T, F: FnMut(&T, &T) -> bool>(
 ) {
     let len = v.len();
     if offset == 0 || offset > len {
-        intrinsics::abort();
+        intrinsics::abort_immediate();
     }
 
     // SAFETY: see individual comments.
@@ -431,7 +431,7 @@ pub fn choose_pivot<T, F: FnMut(&T, &T) -> bool>(v: &[T], is_less: &mut F) -> us
 
     let len = v.len();
     if len < 8 {
-        intrinsics::abort();
+        intrinsics::abort_immediate();
     }
 
     // SAFETY: a, b, c point to initialized regions of len_div_8 elements,
@@ -530,7 +530,7 @@ where
 
     // Allows for panic-free code-gen by proving this property to the compiler.
     if pivot >= len {
-        intrinsics::abort();
+        intrinsics::abort_immediate();
     }
 
     // Place the pivot at the beginning of slice.

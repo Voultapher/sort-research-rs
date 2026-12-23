@@ -123,7 +123,7 @@ where
 
     // Allows for panic-free code-gen by proving this property to the compiler.
     if pivot >= len {
-        intrinsics::abort();
+        intrinsics::abort_immediate();
     }
 
     // Place the pivot at the beginning of slice.
