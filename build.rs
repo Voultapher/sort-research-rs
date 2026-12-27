@@ -68,6 +68,44 @@ fn build_and_link_cpp_pdqsort() {
 #[cfg(not(feature = "cpp_pdqsort"))]
 fn build_and_link_cpp_pdqsort() {}
 
+#[cfg(feature = "cpp_laminar")]
+fn build_and_link_cpp_laminar() {
+    let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
+    println!(
+        "cargo:rerun-if-changed={}",
+        manifest_dir
+            .join("src")
+            .join("cpp")
+            .join("thirdparty")
+            .join("laminar")
+            .join("laminar_sort.hpp")
+            .display()
+    );
+    build_and_link_cpp_sort("cpp_laminar", None);
+}
+
+#[cfg(not(feature = "cpp_laminar"))]
+fn build_and_link_cpp_laminar() {}
+
+#[cfg(feature = "cpp_laminar_no_heap")]
+fn build_and_link_cpp_laminar_no_heap() {
+    let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
+    println!(
+        "cargo:rerun-if-changed={}",
+        manifest_dir
+            .join("src")
+            .join("cpp")
+            .join("thirdparty")
+            .join("laminar")
+            .join("laminar_sort.hpp")
+            .display()
+    );
+    build_and_link_cpp_sort("cpp_laminar_no_heap", None);
+}
+
+#[cfg(not(feature = "cpp_laminar_no_heap"))]
+fn build_and_link_cpp_laminar_no_heap() {}
+
 #[cfg(feature = "cpp_powersort")]
 fn build_and_link_cpp_powersort() {
     build_and_link_cpp_sort("cpp_powersort", None);
@@ -410,6 +448,8 @@ fn main() {
     println!("cargo:rerun-if-changed={}", build_rs_path.display());
 
     build_and_link_cpp_pdqsort();
+    build_and_link_cpp_laminar();
+    build_and_link_cpp_laminar_no_heap();
     build_and_link_cpp_powersort();
     build_and_link_cpp_simdsort();
     build_and_link_cpp_vqsort();

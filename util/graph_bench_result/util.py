@@ -225,6 +225,8 @@ def build_implementation_meta_info():
         "cpp_blockquicksort_unstable": (palette[7], "square", "solid"),
         "cpp_intel_avx512": (palette[7], "square", "solid"),
         "cpp_ips4o_unstable": (palette[6], "square", "solid"),
+        "cpp_laminar_no_heap_unstable": (palette[2], "inverted_triangle", "solid"),
+        "cpp_laminar_unstable": (palette[2], "diamond", "solid"),
         "cpp_pdqsort_unstable": (palette[3], "square", "solid"),
         "cpp_powersort_4way_stable": (palette[7], "square", "solid"),
         "cpp_powersort_stable": (palette[6], "square", "solid"),
