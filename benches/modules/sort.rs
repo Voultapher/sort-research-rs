@@ -179,7 +179,7 @@ pub fn bench<T: Ord + std::fmt::Debug>(
     #[cfg(feature = "cpp_laminar")]
     bench_inst!(unstable::cpp_laminar);
 
-    #[cfg(feature = "cpp_laminar_no_heap")]
+    #[cfg(feature = "cpp_laminar")]
     bench_inst!(unstable::cpp_laminar_no_heap);
 
     #[cfg(feature = "cpp_ips4o")]

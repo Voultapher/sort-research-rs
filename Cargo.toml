@@ -98,7 +98,6 @@ default = [
     # "cpp_nanosort",
     # "cpp_wikisort",
     # "cpp_laminar",
-    # "cpp_laminar_no_heap",
     # "c_std_sys",
     # "c_llvm_libc",
     # "c_idisort",
@@ -176,10 +175,6 @@ cpp_wikisort = []
 # Enable Laminar Sort https://github.com/DaniG2k/laminar-sort
 # Vendored 62c356b. Uses system C++ standard lib (C++20).
 cpp_laminar = []
-
-# Enable Laminar Sort zero-heap profile (laminar::sort_no_heap).
-# Vendored 62c356b. Uses system C++ standard lib (C++20).
-cpp_laminar_no_heap = []
 
 # Enable support for C qsort.
 # Uses system C standard lib.

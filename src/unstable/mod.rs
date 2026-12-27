@@ -26,7 +26,7 @@ pub mod cpp_pdqsort;
 pub mod cpp_laminar;
 
 // Call laminar sort (no-heap) via FFI.
-#[cfg(feature = "cpp_laminar_no_heap")]
+#[cfg(feature = "cpp_laminar")]
 pub mod cpp_laminar_no_heap;
 
 // Call ips4o sort via FFI.
