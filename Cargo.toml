@@ -97,6 +97,7 @@ default = [
     # "cpp_gerbens_qsort",
     # "cpp_nanosort",
     # "cpp_wikisort",
+    # "cpp_laminar",
     # "c_std_sys",
     # "c_llvm_libc",
     # "c_idisort",
@@ -170,6 +171,10 @@ cpp_nanosort = []
 # Enable Mike McFadden's WikiSort https://github.com/BonzaiThePenguin/WikiSort
 # Uses system C++ standard lib.
 cpp_wikisort = []
+
+# Enable Laminar Sort https://github.com/DaniG2k/laminar-sort
+# Vendored 62c356b. Uses system C++ standard lib (C++20).
+cpp_laminar = []
 
 # Enable support for C qsort.
 # Uses system C standard lib.

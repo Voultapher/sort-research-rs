@@ -21,6 +21,14 @@ pub mod rust_introsort;
 #[cfg(feature = "cpp_pdqsort")]
 pub mod cpp_pdqsort;
 
+// Call laminar sort via FFI.
+#[cfg(feature = "cpp_laminar")]
+pub mod cpp_laminar;
+
+// Call laminar sort (no-heap) via FFI.
+#[cfg(feature = "cpp_laminar")]
+pub mod cpp_laminar_no_heap;
+
 // Call ips4o sort via FFI.
 #[cfg(feature = "cpp_ips4o")]
 pub mod cpp_ips4o;
