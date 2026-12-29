@@ -54,3 +54,14 @@ pub mod bucket_hash;
 pub mod bucket_match;
 pub mod bucket_phf;
 pub mod bucket_vectorized;
+
+pub mod bitonic;
+
+pub mod network_merge_bitonic;
+pub mod network_merge_ipl;
+pub mod network_merge_lmn;
+pub mod network_merge_lmn_in_place;
+pub mod network_merge_lmn_in_place_fast;
+pub mod network_merge_lmn_in_place_small;
+pub mod network_merge_oem;
+pub mod network_merge_shc;

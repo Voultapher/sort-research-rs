@@ -17,7 +17,7 @@ use core::mem::SizedTypeProperties;
 mod heapsort;
 mod pivot;
 mod quicksort;
-mod smallsort;
+pub mod smallsort;
 
 /// Sorts the slice, but might not preserve the order of equal elements.
 ///

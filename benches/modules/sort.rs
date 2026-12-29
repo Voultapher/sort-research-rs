@@ -255,6 +255,16 @@ pub fn bench<T: Ord + std::fmt::Debug>(
         bench_inst!(other::sort_evolution::other::bucket_branchless);
         bench_inst!(other::sort_evolution::other::bucket_phf);
         bench_inst!(other::sort_evolution::other::bucket_vectorized);
+
+        bench_inst!(other::sort_evolution::other::bitonic);
+        bench_inst!(other::sort_evolution::other::network_merge_oem);
+        bench_inst!(other::sort_evolution::other::network_merge_bitonic);
+        bench_inst!(other::sort_evolution::other::network_merge_shc);
+        bench_inst!(other::sort_evolution::other::network_merge_lmn);
+        bench_inst!(other::sort_evolution::other::network_merge_lmn_in_place);
+        bench_inst!(other::sort_evolution::other::network_merge_lmn_in_place_fast);
+        bench_inst!(other::sort_evolution::other::network_merge_lmn_in_place_small);
+        bench_inst!(other::sort_evolution::other::network_merge_ipl);
     }
 
     #[cfg(feature = "small_sort")]
