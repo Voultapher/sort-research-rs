@@ -70,17 +70,6 @@ fn build_and_link_cpp_pdqsort() {}
 
 #[cfg(feature = "cpp_laminar")]
 fn build_and_link_cpp_laminar() {
-    let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    println!(
-        "cargo:rerun-if-changed={}",
-        manifest_dir
-            .join("src")
-            .join("cpp")
-            .join("thirdparty")
-            .join("laminar")
-            .join("laminar_sort.hpp")
-            .display()
-    );
     build_and_link_cpp_sort("cpp_laminar", None);
 }
 
