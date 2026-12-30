@@ -108,6 +108,10 @@ Default `rust_ipn_stable`.
 
 Please respect the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) when contributing.
 
+### LLM policy
+
+Issues and PR descriptions must be entirely human authored. Machine generated descriptions will lead to closure without consideration. Tool use for code contributions and research must be disclosed in the description. 
+
 ### Adding a new sort implementation
 
 Please **open an issue before** investing the effort of adding a new sort implementation. The maintainer of this project is currently not interested in building an up-to-date database of all existing sort implementations. Implementations are added based on situational context and relevance to the maintainers' goals. Baseline for all new sort implementations is they must pass all functionality tests, they may pass the [safety tests](https://github.com/Voultapher/sort-research-rs/blob/sort-corectness-writeup/writeup/sort_safety/text.md#property-analysis) but don't have to.
